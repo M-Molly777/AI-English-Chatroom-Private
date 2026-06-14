@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI English Chatroom</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">Mock voice room MVP</p>
+          <h1 id="page-title">AI English Chatroom</h1>
+          <p class="intro">
+            Two students join the same room. Each speaks Chinese, and the other
+            student hears a mock English translation.
+          </p>
+        </div>
+        <div class="mascot" aria-hidden="true">
+          <span class="bubble one">A</span>
+          <span class="bubble two">B</span>
+          <span class="sound-wave"></span>
+        </div>
+      </section>
+
+      <section class="room-card" aria-label="Voice chat room">
+        <div class="room-controls">
+          <button id="create-room" class="button primary" type="button">Create Room</button>
+          <div class="join-row">
+            <label class="sr-only" for="room-code">Room code</label>
+            <input id="room-code" maxlength="6" placeholder="Room code" />
+            <button id="join-room" class="button secondary" type="button">Join</button>
+          </div>
+        </div>
+
+        <div class="status-grid">
+          <div>
+            <span class="label">Room</span>
+            <strong id="current-room">Not joined</strong>
+          </div>
+          <div>
+            <span class="label">You are</span>
+            <strong id="current-role">Waiting</strong>
+          </div>
+          <div>
+            <span class="label">Status</span>
+            <strong id="connection-status">Connecting</strong>
+          </div>
+        </div>
+
+        <div class="voice-panel">
+          <div class="input-area">
+            <label for="chinese-input">Chinese input area</label>
+            <textarea
+              id="chinese-input"
+              rows="5"
+              placeholder="Type Chinese for testing, or use Start Speaking."
+            ></textarea>
+          </div>
+
+          <div class="output-area">
+            <div class="output-header">
+              <h2>English translation output area</h2>
+              <span id="practice-status">Ready</span>
+            </div>
+            <p id="english-output" class="translation">
+              English translations from the room will appear here.
+            </p>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="speak-button" class="button accent" type="button">Start Speaking</button>
+          <button id="send-button" class="button primary" type="button">Send Message</button>
+        </div>
+
+        <section class="transcript-card" aria-label="Room transcript">
+          <h2>Room transcript</h2>
+          <div id="transcript" class="transcript"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="./src/app.js"></script>
+  </body>
+</html>
